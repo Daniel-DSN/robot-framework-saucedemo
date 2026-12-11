@@ -94,7 +94,15 @@ Checkout With Details
     Click Button    css:[data-test="checkout"]
     # The demo site can be slow to render the checkout form on CI runners;
     # give the navigation a longer window than the default timeout.
-    Wait Until Element Is Visible    css:[data-test="first-name"]    30s
+    # If the form still does not appear, capture the state for diagnosis
+    # instead of failing with only a timeout message.
+    ${form_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    css:[data-test="first-name"]    30s
+    IF    not ${form_visible}
+        ${url}=    Get Location
+        Capture Page Screenshot    ${OUTPUTDIR}/checkout-form-missing.png
+        Fail    Checkout form did not appear after clicking checkout. Current URL: ${url}
+    END
     Input Text    css:[data-test="first-name"]    ${first_name}
     Input Text    css:[data-test="last-name"]    ${last_name}
     Input Text    css:[data-test="postal-code"]    ${postal_code}
