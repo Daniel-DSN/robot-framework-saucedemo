@@ -92,7 +92,9 @@ Checkout With Details
     [Documentation]    Fill in the checkout form and continue to the overview page.
     [Arguments]    ${first_name}=${FIRST_NAME}    ${last_name}=${LAST_NAME}    ${postal_code}=${POSTAL_CODE}
     Click Button    css:[data-test="checkout"]
-    Wait Until Element Is Visible    css:[data-test="first-name"]
+    # The demo site can be slow to render the checkout form on CI runners;
+    # give the navigation a longer window than the default timeout.
+    Wait Until Element Is Visible    css:[data-test="first-name"]    30s
     Input Text    css:[data-test="first-name"]    ${first_name}
     Input Text    css:[data-test="last-name"]    ${last_name}
     Input Text    css:[data-test="postal-code"]    ${postal_code}
