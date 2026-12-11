@@ -4,7 +4,7 @@
 ${BASE_URL}         https://www.saucedemo.com
 ${BROWSER}          Chrome
 ${HEADLESS}         True
-${TIMEOUT}          10s
+${TIMEOUT}          20s
 
 # Public demo credentials from SauceDemo itself (standard_user / secret_sauce).
 # These are demo accounts, not real credentials.

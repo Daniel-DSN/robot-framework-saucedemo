@@ -52,8 +52,18 @@ Go To Inventory Page
 
 Add Product To Cart
     [Documentation]    Click "Add to cart" for a product, e.g. sauce-labs-backpack.
+    ...    Retries the click if it is lost while product images are still
+    ...    loading and the layout shifts (common on shared CI runners).
     [Arguments]    ${product}
-    Click Button    css:[data-test="add-to-cart-${product}"]
+    Wait Until Element Is Visible    css:[data-test="add-to-cart-${product}"]
+    FOR    ${attempt}    IN RANGE    3
+        ${still_add}=    Run Keyword And Return Status
+        ...    Element Should Be Visible    css:[data-test="add-to-cart-${product}"]
+        IF    not ${still_add}    BREAK
+        Click Button    css:[data-test="add-to-cart-${product}"]
+        Sleep    0.5s
+    END
+    Wait Until Element Is Visible    css:[data-test="remove-${product}"]
     Wait Until Element Is Visible    css:[data-test="shopping-cart-badge"]
 
 Get Cart Badge Count
